@@ -147,6 +147,24 @@ yarn cypress:open
 | component | [src/(next to component)](./src)         |
 | unit      | [`src/__tests__`](./src/__tests__)       |
 
+### Component Architecture
+
+The application follows a modular component architecture with reusable UI components:
+
+#### NotificationBadge Component
+
+The `NotificationBadge` component is a standalone, reusable component extracted from the NavBar to improve modularity and testability. It displays notification counts with the following behavior:
+
+- **Hides badge** when count is zero, undefined, or null
+- **Displays correct counts** for positive values (1, 5, 99, etc.)
+- **Shows "99+"** for counts over 99 (Material-UI Badge default behavior)
+- **Fully tested** with 12 comprehensive Cypress component tests
+
+**Location:** [`src/components/NotificationBadge.tsx`](./src/components/NotificationBadge.tsx)  
+**Tests:** [`src/components/NotificationBadge.cy.tsx`](./src/components/NotificationBadge.cy.tsx)
+
+The component accepts props for count, styling, click handlers, and extends Material-UI IconButton props for maximum flexibility.
+
 ## Database
 
 - The local JSON database is located in [data/database.json](./data/database.json) and is managed with [lowdb].
