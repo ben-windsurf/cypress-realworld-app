@@ -1,6 +1,26 @@
-// mock aws-exports.js
+interface AWSCognitoOAuthConfig {
+  domain: string;
+  scopes: string[];
+  redirectSignIn: string[];
+  redirectSignOut: string[];
+  responseType: string;
+}
 
-const awsmobile = {
+interface AWSCognitoConfig {
+  userPoolId: string;
+  userPoolClientId: string;
+  loginWith: {
+    oauth: AWSCognitoOAuthConfig;
+  };
+}
+
+interface AWSMobileConfig {
+  Auth: {
+    Cognito: AWSCognitoConfig;
+  };
+}
+
+const awsmobile: AWSMobileConfig = {
   Auth: {
     Cognito: {
       userPoolId: "us-east-1_abcdefghi",

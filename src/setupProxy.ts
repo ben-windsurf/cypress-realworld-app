@@ -1,7 +1,8 @@
 const createProxyMiddleware = require("http-proxy-middleware");
+import { Application } from "express";
 require("dotenv").config();
 
-module.exports = function (app) {
+export default function setupProxy(app: Application): void {
   app.use(
     createProxyMiddleware(["/login", "/callback", "/logout", "/checkAuth", "graphql"], {
       target: `http://localhost:${process.env.BACKEND_PORT}`,
@@ -9,4 +10,4 @@ module.exports = function (app) {
       logLevel: "debug",
     })
   );
-};
+}
